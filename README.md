@@ -41,6 +41,12 @@ REPO_URL=https://gitee.com/<你的Gitee用户名>/personal-dev-standards.git \
 | **Codex** | `~/.codex/AGENTS.md` | 软链接 |
 | **Gemini CLI** | `~/.gemini/GEMINI.md` | 软链接 |
 | **Claude Code** | `~/.claude/CLAUDE.md` | 软链接 |
+| **Xiaomi MiMo Code** | `~/.config/mimocode/AGENTS.md` | 软链接 |
+| **DeepSeek Harness** | `~/.dsh/AGENTS.md` | 软链接 |
+| **Kimi Code** | `~/.kimi-code/AGENTS.md` 与 `~/.agents/AGENTS.md` | 软链接 |
+| **Grok Build CLI** | `~/.grok/AGENTS.md` | 软链接 |
+
+> 注：Trae / Trae CN 个人规则由客户端内管理（未通过本脚本覆盖）；桌面端纯聊天模式（如未启用本地工程模式的 Kimi / MiMo / Grok Bot）若不读取本地磁盘规则文件，可在客户端个性化设置中手动粘贴或使用项目根目录 `AGENTS.md`。
 
 ## 3. 临时环境零安装用法（有网即可用）
 

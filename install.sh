@@ -107,6 +107,11 @@ main() {
   link_rule_file "${source_file}" "${HOME}/.codex/AGENTS.md" "Codex"
   link_rule_file "${source_file}" "${HOME}/.gemini/GEMINI.md" "Gemini CLI"
   link_rule_file "${source_file}" "${HOME}/.claude/CLAUDE.md" "Claude Code"
+  link_rule_file "${source_file}" "${HOME}/.config/mimocode/AGENTS.md" "Xiaomi MiMo Code"
+  link_rule_file "${source_file}" "${HOME}/.dsh/AGENTS.md" "DeepSeek Harness"
+  link_rule_file "${source_file}" "${HOME}/.kimi-code/AGENTS.md" "Kimi Code"
+  link_rule_file "${source_file}" "${HOME}/.agents/AGENTS.md" "通用 Agent 标准路径"
+  link_rule_file "${source_file}" "${HOME}/.grok/AGENTS.md" "Grok Build CLI"
 
   echo "全部全局规则同步完成。"
 }
