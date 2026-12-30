@@ -94,6 +94,47 @@ link_rule_file() {
 }
 
 #######################################
+# 验证 Skill 目录链接，不覆盖已有的不同文件、目录或链接。
+#######################################
+check_skill_link() {
+  local source_dir="$1"
+  local target_path="$2"
+
+  if [[ ! -f "${source_dir}/SKILL.md" ]]; then
+    echo "错误：未找到 SunCall Skill：${source_dir}/SKILL.md" >&2
+    return 1
+  fi
+
+  if [[ -L "${target_path}" ]]; then
+    if [[ "$(readlink "${target_path}")" != "${source_dir}" ]]; then
+      echo "错误：${target_path} 已指向其他位置，保留原链接，请先确认。" >&2
+      return 1
+    fi
+  elif [[ -e "${target_path}" ]]; then
+    echo "错误：${target_path} 已存在，保留原内容，请先确认。" >&2
+    return 1
+  fi
+}
+
+#######################################
+# 安装 SunCall 质量门禁 Skill 的目录软链接（支持共享路径与专用路径）。
+#######################################
+link_skill_dir() {
+  local source_dir="$1"
+  local target_path="$2"
+  local label="$3"
+
+  check_skill_link "${source_dir}" "${target_path}"
+  if [[ -L "${target_path}" ]]; then
+    echo "[跳过] ${label}: ${target_path} 已指向目标 Skill"
+    return 0
+  fi
+  mkdir -p "$(dirname "${target_path}")"
+  ln -s "${source_dir}" "${target_path}"
+  echo "[完成] ${label}: ${target_path} -> ${source_dir}"
+}
+
+#######################################
 # 主入口：解析源文件并同步所有支持的 Agent 全局规则路径
 # Arguments:
 #   None
@@ -103,6 +144,13 @@ main() {
   source_file="$(resolve_source_file)"
 
   echo "使用规则源文件: ${source_file}"
+  local skill_source
+  skill_source="$(dirname "${source_file}")/skills/suncall-quality-gate"
+  # 先检查两个目标，再创建任何 Skill 或规则链接。
+  check_skill_link "${skill_source}" "${HOME}/.agents/skills/suncall-quality-gate"
+  check_skill_link "${skill_source}" "${HOME}/.claude/skills/suncall-quality-gate"
+  link_skill_dir "${skill_source}" "${HOME}/.agents/skills/suncall-quality-gate" "共享 SunCall Quality Gate"
+  link_skill_dir "${skill_source}" "${HOME}/.claude/skills/suncall-quality-gate" "Claude Code SunCall Quality Gate"
   link_rule_file "${source_file}" "${HOME}/.gemini/config/AGENTS.md" "Antigravity"
   link_rule_file "${source_file}" "${HOME}/.codex/AGENTS.md" "Codex"
   link_rule_file "${source_file}" "${HOME}/.gemini/GEMINI.md" "Gemini CLI"
@@ -113,7 +161,7 @@ main() {
   link_rule_file "${source_file}" "${HOME}/.agents/AGENTS.md" "通用 Agent 标准路径"
   link_rule_file "${source_file}" "${HOME}/.grok/AGENTS.md" "Grok Build CLI"
 
-  echo "全部全局规则同步完成。"
+  echo "全部全局规则与 SunCall Skill 同步完成。"
 }
 
 main "$@"
